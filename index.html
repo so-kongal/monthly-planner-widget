@@ -5,9 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monthly Planner Widget</title>
   <style>
+    :root {
+      --accent-color: #e85d2a;
+      --accent-hover: #d14d1c;
+      --bg-color: #141414;
+      --empty-cell-color: #1c1c1c;
+      --memo-text-color: #111111;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, sans-serif; }
     body {
-      background: #141414;
+      background: var(--bg-color);
       color: #f3f4f6;
       display: flex;
       flex-direction: column;
@@ -21,12 +29,12 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 16px;
-      background: #141414;
+      background: var(--bg-color);
     }
     .month-title {
       font-size: 18px;
       font-weight: 800;
-      color: #e85d2a;
+      color: var(--accent-color);
       letter-spacing: -0.4px;
     }
     .controls { display: flex; gap: 6px; align-items: center; }
@@ -42,11 +50,11 @@
     }
     button:hover { background: #323232; }
     .btn-add {
-      background: #e85d2a;
-      border-color: #e85d2a;
+      background: var(--accent-color);
+      border-color: var(--accent-color);
       color: #fff;
     }
-    .btn-add:hover { background: #d14d1c; }
+    .btn-add:hover { background: var(--accent-hover); }
 
     /* 요일 헤더 */
     .weekdays {
@@ -70,7 +78,7 @@
       flex-direction: column;
       gap: 4px;
       padding: 4px;
-      background: #141414;
+      background: var(--bg-color);
       overflow-y: auto;
     }
 
@@ -86,7 +94,7 @@
 
     /* 날짜 배경 셀 */
     .day-cell {
-      background: #e85d2a;
+      background: var(--accent-color);
       border-radius: 4px;
       padding: 5px 6px;
       display: flex;
@@ -96,14 +104,14 @@
       min-width: 0;
     }
     .day-cell.empty {
-      background: #1c1c1c;
+      background: var(--empty-cell-color);
     }
     .day-cell.today {
       outline: 2px solid #ffffff;
       outline-offset: -2px;
     }
 
-    /* 날짜 숫자 + 일별 추가(+) 버튼 행 */
+    /* 날짜 숫자 행 */
     .day-header {
       display: flex;
       justify-content: space-between;
@@ -117,20 +125,22 @@
       color: #fff;
       line-height: 1;
     }
+
+    /* 우측 하단 일별 추가(+) 버튼 */
     .day-add-btn {
       position: absolute;
       right: 5px;
       bottom: 5px;
       z-index: 3;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       padding: 0;
       border-radius: 4px;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
       font-size: 13px;
-      line-height: 15px;
+      line-height: 16px;
       text-align: center;
       opacity: 0;
       transition: opacity 0.12s ease, background 0.12s ease;
@@ -139,7 +149,7 @@
       opacity: 1;
     }
     .day-add-btn:hover {
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.65);
     }
 
     /* 주 행 위에 얹히는 연속 색 띠 레이어 */
@@ -189,10 +199,10 @@
     .daily-list {
       display: flex;
       flex-direction: column;
-      padding-bottom: 24px;
       gap: 3px;
       overflow-y: auto;
       max-height: 100%;
+      padding-bottom: 24px;
     }
     .daily-list::-webkit-scrollbar {
       width: 3px;
@@ -259,12 +269,12 @@
     /* 하단 한 달 요약 메모 */
     .memo-section {
       height: 118px;
-      background: #e85d2a;
-      color: #111;
+      background: var(--accent-color);
+      color: var(--memo-text-color);
       padding: 10px 14px;
       display: flex;
       flex-direction: column;
-      border-top: 2px solid #141414;
+      border-top: 2px solid var(--bg-color);
     }
     .memo-header {
       display: flex;
@@ -273,13 +283,13 @@
       font-weight: 800;
       font-size: 14px;
       padding-bottom: 5px;
-      border-bottom: 1.5px solid rgba(0, 0, 0, 0.55);
+      border-bottom: 1.5px solid rgba(0, 0, 0, 0.35);
       margin-bottom: 6px;
     }
     .memo-status {
       font-size: 11px;
       font-weight: 600;
-      opacity: 0.8;
+      opacity: 0.85;
     }
     textarea {
       flex: 1;
@@ -288,13 +298,14 @@
       border: none;
       resize: none;
       outline: none;
-      color: #111;
+      color: var(--memo-text-color);
       font-size: 13px;
       line-height: 1.45;
       font-weight: 500;
     }
     textarea::placeholder {
-      color: rgba(0, 0, 0, 0.55);
+      color: var(--memo-text-color);
+      opacity: 0.55;
     }
 
     /* 공통 모달 */
@@ -311,7 +322,7 @@
       background: #222222;
       padding: 18px;
       border-radius: 10px;
-      width: 310px;
+      width: 315px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -333,6 +344,41 @@
       color: #fff;
       font-size: 13px;
     }
+    .color-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #181818;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #333;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+    .color-row input[type="color"] {
+      width: 44px;
+      height: 26px;
+      padding: 1px;
+      border-radius: 4px;
+      border: 1px solid #444;
+      background: #141414;
+      cursor: pointer;
+    }
+    .theme-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .theme-chip {
+      flex: 1;
+      min-width: 50px;
+      padding: 6px 4px;
+      font-size: 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      text-align: center;
+    }
     .opacity-header {
       display: flex;
       justify-content: space-between;
@@ -343,7 +389,7 @@
       color: #ff946b;
     }
     input[type="range"] {
-      accent-color: #e85d2a;
+      accent-color: var(--accent-color);
       cursor: pointer;
     }
     .label-presets {
@@ -376,10 +422,11 @@
   <div class="header">
     <div class="month-title" id="monthTitle">2026년 12월</div>
     <div class="controls">
-      <button class="btn-add" onclick="openRangeModal()">+ 기간 일정 추가</button>
-      <button onclick="changeMonth(-1)">◀ 이전달</button>
+      <button class="btn-add" onclick="openRangeModal()">+ 기간 일정</button>
+      <button onclick="openThemeModal()">🎨 테마</button>
+      <button onclick="changeMonth(-1)">◀</button>
       <button onclick="goToday()">오늘</button>
-      <button onclick="changeMonth(1)">다음달 ▶</button>
+      <button onclick="changeMonth(1)">▶</button>
     </div>
   </div>
 
@@ -403,7 +450,7 @@
       <strong style="font-size:15px;">기간 색 띠 일정 추가</strong>
       <label>시작날 <input type="date" id="startDate" /></label>
       <label>마지막날 <input type="date" id="endDate" /></label>
-      <label>일정 메모 <input type="text" id="eventTitle" placeholder="예: 1주차 / 중간고사 기간" /></label>
+      <label>일정 메모 <input type="text" id="eventTitle" placeholder="예: 1주차 / 시험 기간" /></label>
       <label>색 띠 색상 <input type="color" id="eventColor" value="#00c46c" style="height:34px; padding:2px; background:#141414; border:1px solid #444; border-radius:6px;" /></label>
       <label>
         <span class="opacity-header">
@@ -443,7 +490,51 @@
     </div>
   </div>
 
+  <!-- 테마 색상 커스텀 모달 -->
+  <div class="modal-backdrop" id="themeModalBackdrop">
+    <div class="modal">
+      <strong style="font-size:15px;">🎨 테마 색상 커스텀</strong>
+      <label>추천 프리셋
+        <div class="theme-presets">
+          <button type="button" class="theme-chip" style="background:#e85d2a;" onclick="applyPresetTheme('#e85d2a','#141414','#1c1c1c','#111111')">오렌지</button>
+          <button type="button" class="theme-chip" style="background:#dc2626;" onclick="applyPresetTheme('#dc2626','#121212','#1e1b1b','#ffffff')">레드</button>
+          <button type="button" class="theme-chip" style="background:#16a34a;" onclick="applyPresetTheme('#16a34a','#111613','#19221d','#ffffff')">그린</button>
+          <button type="button" class="theme-chip" style="background:#2563eb;" onclick="applyPresetTheme('#2563eb','#0f141e','#182030','#ffffff')">블루</button>
+          <button type="button" class="theme-chip" style="background:#334155;" onclick="applyPresetTheme('#334155','#0f172a','#1e293b','#f8fafc')">다크</button>
+        </div>
+      </label>
+      <div class="color-row">
+        <span>포인트 & 날짜 칸 색</span>
+        <input type="color" id="themeAccent" value="#e85d2a" oninput="previewTheme()" />
+      </div>
+      <div class="color-row">
+        <span>전체 배경 색</span>
+        <input type="color" id="themeBg" value="#141414" oninput="previewTheme()" />
+      </div>
+      <div class="color-row">
+        <span>빈 날짜 칸 색</span>
+        <input type="color" id="themeEmpty" value="#1c1c1c" oninput="previewTheme()" />
+      </div>
+      <div class="color-row">
+        <span>하단 메모 글자 색</span>
+        <input type="color" id="themeMemoText" value="#111111" oninput="previewTheme()" />
+      </div>
+      <div class="modal-actions">
+        <button onclick="resetTheme()" style="margin-right:auto;">기본값 복원</button>
+        <button onclick="closeThemeModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const DEFAULT_THEME = {
+      accent: '#e85d2a',
+      bg: '#141414',
+      empty: '#1c1c1c',
+      memoText: '#111111'
+    };
+
+    let currentTheme = JSON.parse(localStorage.getItem('planner_theme') || 'null') || { ...DEFAULT_THEME };
     let currentDate = new Date();
     let events = JSON.parse(localStorage.getItem('planner_events') || '[]');
     let dailyTasks = JSON.parse(localStorage.getItem('planner_daily_tasks') || '{}');
@@ -457,6 +548,58 @@
     const saveStatusEl = document.getElementById('saveStatus');
     const opacityInputEl = document.getElementById('eventOpacity');
     const opacityValueEl = document.getElementById('opacityValue');
+
+    function darkenHex(hex, amount = 22) {
+      const clean = (hex || '#e85d2a').replace('#', '').padEnd(6, '0').slice(0, 6);
+      const r = Math.max(0, parseInt(clean.slice(0, 2), 16) - amount);
+      const g = Math.max(0, parseInt(clean.slice(2, 4), 16) - amount);
+      const b = Math.max(0, parseInt(clean.slice(4, 6), 16) - amount);
+      return `#${[r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function applyThemeToDOM(theme) {
+      const root = document.documentElement;
+      root.style.setProperty('--accent-color', theme.accent);
+      root.style.setProperty('--accent-hover', darkenHex(theme.accent, 22));
+      root.style.setProperty('--bg-color', theme.bg);
+      root.style.setProperty('--empty-cell-color', theme.empty);
+      root.style.setProperty('--memo-text-color', theme.memoText);
+    }
+
+    function openThemeModal() {
+      document.getElementById('themeAccent').value = currentTheme.accent;
+      document.getElementById('themeBg').value = currentTheme.bg;
+      document.getElementById('themeEmpty').value = currentTheme.empty;
+      document.getElementById('themeMemoText').value = currentTheme.memoText;
+      document.getElementById('themeModalBackdrop').style.display = 'flex';
+    }
+
+    function closeThemeModal() {
+      document.getElementById('themeModalBackdrop').style.display = 'none';
+    }
+
+    function previewTheme() {
+      currentTheme = {
+        accent: document.getElementById('themeAccent').value,
+        bg: document.getElementById('themeBg').value,
+        empty: document.getElementById('themeEmpty').value,
+        memoText: document.getElementById('themeMemoText').value
+      };
+      applyThemeToDOM(currentTheme);
+      localStorage.setItem('planner_theme', JSON.stringify(currentTheme));
+    }
+
+    function applyPresetTheme(accent, bg, empty, memoText) {
+      document.getElementById('themeAccent').value = accent;
+      document.getElementById('themeBg').value = bg;
+      document.getElementById('themeEmpty').value = empty;
+      document.getElementById('themeMemoText').value = memoText;
+      previewTheme();
+    }
+
+    function resetTheme() {
+      applyPresetTheme(DEFAULT_THEME.accent, DEFAULT_THEME.bg, DEFAULT_THEME.empty, DEFAULT_THEME.memoText);
+    }
 
     opacityInputEl.addEventListener('input', () => {
       opacityValueEl.textContent = `${opacityInputEl.value}%`;
@@ -512,7 +655,6 @@
         const weekStartStr = formatDateStr(year, month, validDays[0]);
         const weekEndStr = formatDateStr(year, month, validDays[validDays.length - 1]);
 
-        // 이 주에 걸치는 기간 색 띠 개수만큼 날짜 칸 내부 일별 리스트의 상단 여백 확보
         const overlappingEvents = events.filter(ev => ev.start <= weekEndStr && ev.end >= weekStartStr);
         const ribbonOffsetPx = overlappingEvents.length > 0 ? (overlappingEvents.length * 23 + 2) : 0;
 
@@ -525,7 +667,6 @@
             const dateStr = formatDateStr(year, month, dayNum);
             if (dateStr === todayStr) cell.classList.add('today');
 
-            // 날짜 숫자 + 우측 '+' 버튼
             const dayHeader = document.createElement('div');
             dayHeader.className = 'day-header';
 
@@ -533,20 +674,9 @@
             numEl.className = 'day-num';
             numEl.textContent = dayNum;
 
-            const addBtn = document.createElement('button');
-            addBtn.className = 'day-add-btn';
-            addBtn.textContent = '+';
-            addBtn.title = `${month + 1}월 ${dayNum}일 일정 추가`;
-            addBtn.onclick = (e) => {
-              e.stopPropagation();
-              openDailyModal(dateStr);
-            };
-
             dayHeader.appendChild(numEl);
-            dayHeader.appendChild(addBtn);
             cell.appendChild(dayHeader);
 
-            // 일별 체크박스 + 색 라벨 일정 목록
             const dailyList = document.createElement('div');
             dailyList.className = 'daily-list';
             dailyList.style.marginTop = `${ribbonOffsetPx}px`;
@@ -583,12 +713,21 @@
               dailyList.appendChild(item);
             });
 
+            const addBtn = document.createElement('button');
+            addBtn.className = 'day-add-btn';
+            addBtn.textContent = '+';
+            addBtn.title = `${month + 1}월 ${dayNum}일 일정 추가`;
+            addBtn.onclick = (e) => {
+              e.stopPropagation();
+              openDailyModal(dateStr);
+            };
+
             cell.appendChild(dailyList);
+            cell.appendChild(addBtn);
           }
           weekRow.appendChild(cell);
         });
 
-        // 주 행 위에 얹히는 기간 색 띠 렌더링
         const eventsLayer = document.createElement('div');
         eventsLayer.className = 'week-events-layer';
 
@@ -668,7 +807,6 @@
       setTimeout(() => { saveStatusEl.textContent = '자동 저장됨'; }, 400);
     });
 
-    /* 기간 색 띠 모달 제어 */
     function openRangeModal() {
       const defaultDate = `${getMonthKey(currentDate)}-01`;
       document.getElementById('startDate').value = defaultDate;
@@ -707,7 +845,6 @@
       }
     }
 
-    /* 일별 체크박스 일정 모달 및 토글/삭제 */
     function openDailyModal(dateStr) {
       selectedDailyDate = dateStr;
       document.getElementById('dailyModalTitle').textContent = `${dateStr} 일정 추가`;
@@ -758,6 +895,7 @@
       render();
     }
 
+    applyThemeToDOM(currentTheme);
     render();
   </script>
 </body>
